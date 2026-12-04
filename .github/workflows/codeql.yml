@@ -13,17 +13,27 @@ name: "CodeQL"
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
     paths:
-      - src
+      - src/**
       - package.json
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - tsconfig.json
+      - vite.config.ts
+      - .github/codeql/codeql-config.yml
       - .github/workflows/codeql.yml
   pull_request:
     # The branches below must be a subset of the branches above
-    branches: [ main ]
+    branches: [main]
     paths:
-      - src
+      - src/**
       - package.json
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - tsconfig.json
+      - vite.config.ts
+      - .github/codeql/codeql-config.yml
       - .github/workflows/codeql.yml
 
 jobs:

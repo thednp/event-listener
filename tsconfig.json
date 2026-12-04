@@ -10,17 +10,19 @@
     "useDefineForClassFields": true,
     "strict": true,
     "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
     "resolveJsonModule": true,
     "esModuleInterop": true,
-    "isolatedModules": false,
+    "isolatedModules": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noImplicitReturns": true,
     "removeComments": false,
-    "allowSyntheticDefaultImports": true,
     "allowImportingTsExtensions": true,
+    "allowSyntheticDefaultImports": true,
     "noEmit": true
   },
-  "include": ["src/*"],
+  "include": ["src/*", "src/**/*", "test/**/*"],
   "exclude": ["node_modules", "experiments", "coverage", "dist"]
 }

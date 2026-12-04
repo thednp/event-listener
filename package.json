@@ -1,76 +1,73 @@
 {
   "name": "@thednp/event-listener",
-  "author": "thednp",
-  "version": "2.0.15",
+  "version": "2.1.0",
   "description": "🚅 Modern event listener for efficient web applications based on subscribe-publish pattern.",
-  "license": "MIT",
+  "keywords": [
+    "addEventListener",
+    "event",
+    "javascript-events",
+    "listener",
+    "publish",
+    "removeEventListener",
+    "subscribe",
+    "typescript"
+  ],
   "homepage": "https://thednp.github.io/event-listener",
-  "source": "./src/index.ts",
-  "browser": "./dist/index.umd.js",
-  "types": "./dist/index.d.cts",
-  "type": "module",
-  "exports": {
-    ".": "./dist/index.js",
-    "./package.json": "./package.json"
+  "bugs": {
+    "url": "https://github.com/thednp/event-listener/issues"
   },
+  "license": "MIT",
+  "author": "thednp",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/thednp/event-listener.git"
   },
-  "bugs": {
-    "url": "https://github.com/thednp/event-listener/issues"
-  },
+  "source": "./src/index.ts",
   "files": [
     "dist",
-    "README.md",
     "LICENSE",
+    "README.md",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "CLAUDE.md",
+    "llms.txt",
     "package.json"
   ],
-  "keywords": [
-    "addEventListener",
-    "removeEventListener",
-    "subscribe",
-    "publish",
-    "event",
-    "listener",
-    "javascript-events",
-    "typescript"
-  ],
+  "type": "module",
+  "sideEffects": false,
+  "browser": "./dist/index.umd.js",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": "./dist/index.js",
+    "./package.json": "./package.json"
+  },
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
-    "dev": "vite --open ./docs/index-dev.html --port 8577",
-    "pre-test": "pnpm clean-coverage",
-    "prepublishOnly": "pnpm update --latest && pnpm format && pnpm lint && pnpm build",
-    "test": "pnpm pre-test && vitest --browser.headless",
-    "test-ui": "pnpm pre-test && vitest --browser --ui",
+    "dev": "vp dev --open ./docs/index-dev.html --port 8577",
+    "pre-test": "vpr clean-coverage",
+    "prepublishOnly": "vp up --latest && vpr format && vpr lint && vpr build && vp check",
+    "test": "vpr pre-test && vp test --browser.headless",
+    "test-ui": "vpr pre-test && vp test --browser --ui",
     "clean-coverage": "rm -rf coverage .nyc_output",
-    "format": "deno fmt src",
-    "lint": "pnpm lint:ts && pnpm check:ts",
-    "lint:ts": "deno lint src",
-    "fix:ts": "deno lint src --fix",
-    "check:ts": "tsc -noEmit",
-    "build": "pnpm tsdown && pnpm copy-docs",
-    "copy-docs": "cp dist/index.umd.js docs/index.umd.js && cp dist/index.umd.js.map docs/index.umd.js.map"
+    "format": "vp fmt src",
+    "lint": "vpr lint:types && vpr lint:ts",
+    "lint:ts": "vp lint src",
+    "fix:ts": "vp lint src --fix",
+    "lint:types": "tsc --noEmit",
+    "build": "vp pack && vpr copy-docs",
+    "copy-docs": "cp dist/index.umd.js docs/index.umd.js && cp dist/index.umd.js.map docs/index.umd.js.map",
+    "prepare": "vp config"
   },
   "devDependencies": {
-    "@types/node": "^25.5.0",
-    "@vitest/browser": "^4.1.1",
-    "@vitest/browser-playwright": "^4.1.1",
-    "@vitest/coverage-istanbul": "^4.1.1",
-    "@vitest/ui": "^4.1.1",
-    "playwright": "^1.58.2",
-    "tsdown": "^0.21.5",
-    "typescript": "6.0.2",
-    "vite": "^8.0.3",
-    "vite-plugin-strip-comments": "^0.0.10",
-    "vitest": "^4.1.1"
-  },
-  "packageManager": "pnpm@10.26.2",
-  "engines": {
-    "node": ">=16",
-    "pnpm": ">=8.6.0"
+    "@types/node": "^26.6.11",
+    "@vitest/browser-playwright": "catalog:",
+    "@vitest/coverage-istanbul": "catalog:",
+    "@vitest/ui": "catalog:",
+    "playwright": "^1.65.2",
+    "typescript": "7.0.2",
+    "vite-plus": "catalog:"
   }
 }

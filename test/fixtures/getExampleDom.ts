@@ -3,8 +3,7 @@ export const getExampleDOM = () => {
   // that we can interact with. Swap this with your UI
   // framework of choice 😉
   const HTML = document.documentElement;
-  HTML.innerHTML = 
-`<head>
+  HTML.innerHTML = `<head>
   <meta charset="UTF-8">
   <title>EventListener Testing Page</title>
 </head>

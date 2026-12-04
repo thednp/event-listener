@@ -52,19 +52,11 @@ interface BaseEvent<E = Event, C = unknown, T = unknown> {
  */
 type NativeEvent<T = Element, E = Event> = BaseEvent<E, T, T>;
 
-interface ClipboardEvent<T = Element> extends
-  NativeEvent<
-    T,
-    NativeClipboardEvent
-  > {
+interface ClipboardEvent<T = Element> extends NativeEvent<T, NativeClipboardEvent> {
   clipboardData: DataTransfer;
 }
 
-interface CompositionEvent<T = Element> extends
-  NativeEvent<
-    T,
-    NativeCompositionEvent
-  > {
+interface CompositionEvent<T = Element> extends NativeEvent<T, NativeCompositionEvent> {
   data: string;
 }
 
@@ -85,11 +77,7 @@ interface PointerEvent<T = Element> extends MouseEvent<T, NativePointerEvent> {
   isPrimary: boolean;
 }
 
-interface FocusEvent<T = Element, R = Element> extends
-  NativeEvent<
-    T,
-    NativeFocusEvent
-  > {
+interface FocusEvent<T = Element, R = Element> extends NativeEvent<T, NativeFocusEvent> {
   relatedTarget: (EventTarget & R) | null;
   target: EventTarget & T;
 }
@@ -190,21 +178,13 @@ interface WheelEvent<T = Element> extends MouseEvent<T, NativeWheelEvent> {
   deltaZ: number;
 }
 
-interface AnimationEvent<T = Element> extends
-  NativeEvent<
-    T,
-    NativeAnimationEvent
-  > {
+interface AnimationEvent<T = Element> extends NativeEvent<T, NativeAnimationEvent> {
   animationName: string;
   elapsedTime: number;
   pseudoElement: string;
 }
 
-interface TransitionEvent<T = Element> extends
-  NativeEvent<
-    T,
-    NativeTransitionEvent
-  > {
+interface TransitionEvent<T = Element> extends NativeEvent<T, NativeTransitionEvent> {
   elapsedTime: number;
   propertyName: string;
   pseudoElement: string;
@@ -217,10 +197,7 @@ interface TransitionEvent<T = Element> extends
 type EventHandler<T = Element, E = Event | NativeEvent<T>> = (event: E) => void;
 type NativeEventHandler<T = Element> = EventHandler<T, NativeEvent<T>>;
 type ClipboardEventHandler<T = Element> = EventHandler<T, ClipboardEvent<T>>;
-type CompositionEventHandler<T = Element> = EventHandler<
-  T,
-  CompositionEvent<T>
->;
+type CompositionEventHandler<T = Element> = EventHandler<T, CompositionEvent<T>>;
 type DragEventHandler<T = Element> = EventHandler<T, DragEvent<T>>;
 type FocusEventHandler<T = Element> = EventHandler<T, FocusEvent<T>>;
 type FormEventHandler<T = Element> = EventHandler<T, FormEvent<T>>;
@@ -233,9 +210,7 @@ type UIEventHandler<T = Element> = EventHandler<T, UIEvent<T>>;
 type WheelEventHandler<T = Element> = EventHandler<T, WheelEvent<T>>;
 type AnimationEventHandler<T = Element> = EventHandler<T, AnimationEvent<T>>;
 type TransitionEventHandler<T = Element> = EventHandler<T, TransitionEvent<T>>;
-type PossibleEventTarget =
-  & EventTarget
-  & (Element | Document | Window | MediaQueryList);
+type PossibleEventTarget = EventTarget & (Element | Document | Window | MediaQueryList);
 type EventRegistryEntry<T = EventTarget, H = NativeEventHandler<T>> = Map<
   H,
   AddEventListenerOptions | undefined | boolean
@@ -246,7 +221,7 @@ type EventsRegistry = Record<
   Map<PossibleEventTarget, EventRegistryEntry<PossibleEventTarget>>
 >;
 
-export {
+export type {
   AnimationEvent,
   AnimationEventHandler,
   ChangeEvent,

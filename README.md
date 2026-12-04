@@ -16,7 +16,6 @@ A TypeScript sourced event listener for efficient applications based on the [sub
 - **EventListener** "should" be able to manage event options, especially `once`, meaning that when the option is `true`, the listener is automatically un-subscribed and detached from target;
 - **EventListener** will unsubscribe and detach listeners with the same options used when attached, which means you can "lazy" remove listeners on the fly.
 
-
 # Install
 
 ```bash
@@ -35,24 +34,25 @@ npm install @thednp/event-listener
 deno add npm:@thednp/event-listener@latest
 ```
 
-
 ## CDN
 
 Versions starting with v2.0.13
+
 ```html
 <script src="https://cdn.jsdelivr.net/npm/@thednp/event-listener/dist/index.umd.js"></script>
 ```
 
 Version v2.0.12
+
 ```html
 <script src="https://cdn.jsdelivr.net/npm/@thednp/event-listener/dist/index.iife.js"></script>
 ```
 
 Versions up to 2.0.11
+
 ```html
 <script src="https://cdn.jsdelivr.net/npm/@thednp/event-listener/dist/event-listener.js"></script>
 ```
-
 
 ## Use
 
@@ -125,14 +125,14 @@ const myListenerOptions = documentClickListeners && documentClickListeners.get(h
 You can also make use of the types for more consistent code:
 
 ```ts
-import { on, FocusEventHandler } from '@thednp/event-listener';
+import { on, FocusEventHandler } from "@thednp/event-listener";
 
 const handleMyFocus: FocusEventHandler<HTMLInputElement> = (e) => {
-  console.log(e)
-}
+  console.log(e);
+};
 
-const myInput = document.querySelector('input') || document.createElement('input');
-on(myInput, 'focus', handleMyFocus);
+const myInput = document.querySelector("input") || document.createElement("input");
+on(myInput, "focus", handleMyFocus);
 ```
 
 For more advanced use, check out the [demo](https://thednp.github.io/event-listener), showcasing the **EventListener** usage with a demo component.

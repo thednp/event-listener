@@ -1,8 +1,8 @@
-const [btn] = document.getElementsByTagName('button');
+const [btn] = document.getElementsByTagName("button");
 
 EventListener.on(
   btn,
-  'click',
+  "click",
   function removeFirstComponent(e) {
     e.preventDefault();
     e.stopImmediatePropagation();
@@ -10,18 +10,18 @@ EventListener.on(
     const instanceMap = [...compMap];
     if (compMap.size) instanceMap[0][1].dispose();
 
-    btn.innerText = compMap.size ? compMap.size + ' Instances' : 'No Instance';
+    btn.innerText = compMap.size ? compMap.size + " Instances" : "No Instance";
 
     if (!compMap.size) {
-      EventListener.off(btn, 'click', removeFirstComponent, false);
+      EventListener.off(btn, "click", removeFirstComponent, false);
     }
   },
   false,
 );
 
 function initDemo() {
-  [...document.querySelectorAll('div')].forEach(div => new DemoComponent(div));
+  [...document.querySelectorAll("div")].forEach((div) => new DemoComponent(div));
 }
 
 if (document.body) initDemo();
-else EventListener.on('DOMContentLoaded', initDemo, { once: true });
+else EventListener.on("DOMContentLoaded", initDemo, { once: true });

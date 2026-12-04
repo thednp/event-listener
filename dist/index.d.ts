@@ -1,12 +1,8 @@
 /*!
-* @thednp/event-listener ESM v2.0.15 (https://thednp.github.io/event-listener)
+* @thednp/event-listener ESM v2.1.0 (https://thednp.github.io/event-listener)
 * Copyright 2026 © thednp
 * Licensed under MIT (https://github.com/thednp/event-listener/blob/main/LICENSE)
 */
-//#region package.json.d.ts
-declare let version: string;
-//#endregion
-//#region src/types.d.ts
 /**
  * Type definitions addapted from React 18.2
  * Project: https://react.dev/
@@ -179,8 +175,7 @@ type TransitionEventHandler<T = Element> = EventHandler<T, TransitionEvent<T>>;
 type PossibleEventTarget = EventTarget & (Element | Document | Window | MediaQueryList);
 type EventRegistryEntry<T = EventTarget, H = NativeEventHandler<T>> = Map<H, AddEventListenerOptions | undefined | boolean>;
 type EventsRegistry = Record<string, Map<PossibleEventTarget, EventRegistryEntry<PossibleEventTarget>>>;
-//#endregion
-//#region src/index.d.ts
+declare const version: string;
 declare const registry: EventsRegistry;
 /**
  * The global event listener.
@@ -200,6 +195,5 @@ declare const addListener: <T extends PossibleEventTarget, L = EventListener>(el
 declare const removeListener: <T extends PossibleEventTarget, L = EventListener>(element: T, eventType: string, listener: L, options?: AddEventListenerOptions) => void;
 declare const on: typeof addListener;
 declare const off: typeof removeListener;
-//#endregion
 export { type AnimationEvent, type AnimationEventHandler, type ChangeEvent, type ChangeEventHandler, type ClipboardEvent, type ClipboardEventHandler, type CompositionEvent, type CompositionEventHandler, type DragEvent, type DragEventHandler, type EventRegistryEntry, type EventsRegistry, type FocusEvent, type FocusEventHandler, type FormEvent, type FormEventHandler, type KeyboardEvent, type KeyboardEventHandler, type MouseEvent, type MouseEventHandler, type NativeEvent, type NativeEventHandler, type PointerEvent, type PointerEventHandler, type PossibleEventTarget, type TouchEvent, type TouchEventHandler, type TransitionEvent, type TransitionEventHandler, type UIEvent, type UIEventHandler, type WheelEvent, type WheelEventHandler, addListener, globalListener, off, on, registry, removeListener, version };
 //# sourceMappingURL=index.d.ts.map
