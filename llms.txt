@@ -1,0 +1,62 @@
+# @thednp/event-listener
+
+> A TypeScript sourced event listener for efficient web applications based on
+> the subscribe-publish pattern, around 700 bytes when minified.
+
+The package exports `addListener` and `removeListener` with the `on` and `off`
+aliases, the `globalListener` dispatcher, the `registry` store, and the
+`version` string, plus event and handler types adapted from React. Listeners
+are registered in native `Map` registries, which makes exact add/remove
+behavior reliable without deconstructing function objects. Multiple listeners
+can target the same element and event type; a single `globalListener` per
+target invokes them all when the event fires. Listener options such as `once`
+are honored at registration, listeners are detached with the options they were
+attached with, and removal can be lazy. The package ships an ESM build at
+`dist/index.js` and a UMD browser bundle at `dist/index.umd.js` with
+declarations and source maps.
+
+## Documentation
+
+- [README](README.md): Features, installation, CDN links, and usage examples.
+- [Agent guide](AGENTS.md): Vite+ toolchain commands and contribution guardrails.
+- [Changelog](CHANGELOG.md): Release history using Keep a Changelog structure.
+- [License](LICENSE): MIT license.
+- [Package manifest](package.json): Package exports, scripts, and development dependencies.
+- [Vite+ guide](https://viteplus.dev/guide/): Official documentation for the development toolchain.
+
+## Source Map
+
+- [Public API](src/index.ts): `addListener`, `removeListener`, `on`, `off`, `globalListener`, `registry`, and `version`.
+- [Type definitions](src/types.ts): Event, event handler, and registry types adapted from React.
+- [Test suite](test/): Browser tests for adding, removing, binding, and listener options.
+- [Test fixtures](test/fixtures/): Listeners and DOM helpers shared by the tests.
+- [Documentation site](docs/): GitHub Pages demo pages with a copied UMD bundle.
+
+## Development
+
+- [Vite+ configuration](vite.config.ts): Library build, formatting, linting, testing, and staged checks.
+- [TypeScript configuration](tsconfig.json): Strict compiler settings.
+- [CI workflow](.github/workflows/ci.yml): Automated validation and coverage reporting.
+
+Use Vite+ from the repository root:
+
+```sh
+vp install
+vp check
+vp test
+vpr build
+```
+
+`vp test` runs the suite in Chromium through the Vitest browser mode provider.
+`vpr build` packs the library into `dist/` and copies the UMD bundle and its
+source map into `docs/`. Run `vp check` and `vp test` after source or test
+changes, and `vpr build` for changes affecting entry points, declarations, or
+exports. Tests use `vite-plus/test`; Vitest is provided by Vite+, not
+installed as a direct dependency. Do not edit generated files in `dist/`,
+`coverage/`, or `node_modules/`.
+
+## Optional
+
+- [GitHub repository](https://github.com/thednp/event-listener): Issues, releases, and project history.
+- [Documentation site](https://thednp.github.io/event-listener): Live demo and usage notes.
+- [npm package](https://www.npmjs.com/package/@thednp/event-listener): Published package and installation details.
