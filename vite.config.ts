@@ -1,16 +1,30 @@
 import { defineConfig } from "vite-plus";
 import { playwright } from "vite-plus/test/browser-playwright";
-import pkg from "./package.json" with { type: "JSON" };
 
 const NAME = "EventListener";
-
+const pkg = await import("./package.json", { with: { type: "json" } }).then((m) => m.default);
 const year = new Date().getFullYear();
-const banner = `/*!
-* @thednp/event-listener $package v${pkg.version} (${pkg.homepage})
-* Copyright ${year} © ${pkg.author}
-* Licensed under MIT (https://github.com/thednp/event-listener/blob/main/LICENSE)
-*/`;
-const miniBanner = `/*! @thednp/event-listener $package v${pkg.version} | ${pkg.author} © ${year} | ${pkg.license}-License */`;
+const miniBanner = `/*! @thednp/event-listener $package v${pkg.version} | ${pkg.author} © ${year} | ${pkg.license} License */`;
+
+/**
+ * Removes only Istanbul coverage directives from library source before bundling.
+ * This is build-time only: tests continue using the source-level directives.
+ * The filter is intentionally narrow and preserves legal, JSDoc, and annotation
+ * comments such as \`@__PURE__\`, \`@__NO_SIDE_EFFECTS__\`, and \`@vite-ignore\`.
+ */
+const stripCoverageDirectives = () => ({
+  name: "strip-coverage-directives",
+  transform(code: string, id: string) {
+    if (!id.endsWith("src/index.ts")) return null;
+
+    return {
+      code: code
+        .replace(/\/\* istanbul ignore[\s\S]*?\*\//g, "")
+        .replace(/\/\/ istanbul ignore[^\r\n]*/g, ""),
+      map: null,
+    };
+  },
+});
 
 export default defineConfig({
   staged: {
@@ -62,15 +76,18 @@ export default defineConfig({
       entry: {
         index: "src/index.ts",
       },
+      plugins: [stripCoverageDirectives()],
       target: "esnext",
       platform: "browser",
       exports: true,
       format: ["esm"],
+      outputOptions: {
+        comments: true,
+      },
       dts: true,
       clean: true,
       sourcemap: true,
       globalName: NAME,
-      banner: banner.replace("$package", "ESM"),
       deps: {
         // tsdown <0.23 compatibility: resolve external dependency subpaths.
         // Remove to preserve subpath imports as written (the new default).
@@ -84,13 +101,17 @@ export default defineConfig({
       entry: {
         index: "src/index.ts",
       },
+      plugins: [stripCoverageDirectives()],
       platform: "browser",
       target: "esnext",
       minify: true,
       format: ["umd"],
+      outputOptions: {
+        comments: false,
+      },
       sourcemap: true,
-      banner: miniBanner.replace("$package", "UMD"),
       globalName: NAME,
+      banner: miniBanner.replace("$package", "UMD"),
       deps: {
         // tsdown <0.23 compatibility: resolve external dependency subpaths.
         // Remove to preserve subpath imports as written (the new default).

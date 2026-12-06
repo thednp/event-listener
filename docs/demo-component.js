@@ -1,68 +1,71 @@
 const compMap = new Map();
 
+const EVENT_ROWS = ["click", "resize", "scroll"];
+
 class DemoComponent {
   constructor(target) {
     this.element = target;
     this.id = target.getAttribute("id");
+    this.counts = { click: 0, resize: 0, scroll: 0 };
 
     this.handleResize = this.handleResize.bind(this);
     this.handleClick = this.handleClick.bind(this);
     this.handleScroll = this.handleScroll.bind(this);
+
+    this.render();
     this._addListeners();
     compMap.set(this.element, this);
   }
-  handleResize({ type }) {
-    this.element.innerText =
-      this.constructor.name +
-      " div#" +
-      this.id +
-      ',\ntriggered: "' +
-      type +
-      '",\nwindow.innerWidth:' +
-      window.innerWidth;
+
+  render() {
+    this.element.innerHTML =
+      `<h2>#${this.id}</h2>` +
+      EVENT_ROWS.map(
+        (type) =>
+          `<div class="demo-row"><span class="k">${type} ×0</span>` +
+          `<span class="v" data-ev="${type}">—</span></div>`,
+      ).join("");
   }
-  /** @param {Event} e */
+
+  update(type, text) {
+    this.counts[type] += 1;
+    const value = this.element.querySelector(`[data-ev="${type}"]`);
+    if (value) {
+      value.closest(".demo-row").querySelector(".k").textContent = `${type} ×${this.counts[type]}`;
+      value.textContent = text;
+    }
+  }
+
+  handleResize({ type }) {
+    this.update(type, `${window.innerWidth}px wide`);
+  }
+
+  /** the click listener is registered with `once: true`, so it fires once */
   handleClick(e) {
     const { target, type, pageX, pageY } = e;
     if (target && target.closest("button") !== null) {
       e.preventDefault();
       e.stopImmediatePropagation();
     }
-    console.log(
-      '"click" on `handleClick` should be `propagationStopped` if the target is a button, otherwise is only executes once and removes itself',
-    );
+    this.update(type, `${pageX}, ${pageY} (once)`);
+  }
 
-    this.element.innerText =
-      this.constructor.name +
-      " div#" +
-      this.id +
-      ',\ntriggered: "' +
-      type +
-      '",\npageX: ' +
-      pageX +
-      ", pageY: " +
-      pageY;
-  }
   handleScroll({ type }) {
-    this.element.innerText =
-      this.constructor.name +
-      " div#" +
-      this.id +
-      ',\ntriggered: "' +
-      type +
-      '",\nscrollY: ' +
-      window.scrollY;
+    this.update(type, `scrollY ${window.scrollY}`);
   }
+
   _addListeners() {
     EventListener.on(document, "click", this.handleClick, { once: true });
     EventListener.on(window, "resize", this.handleResize, { passive: true });
     EventListener.on(window, "scroll", this.handleScroll, { passive: true });
   }
+
   _removeListeners() {
     EventListener.off(document, "click", this.handleClick);
     EventListener.off(window, "resize", this.handleResize);
     EventListener.off(window, "scroll", this.handleScroll);
   }
+
   dispose() {
     this._removeListeners();
     compMap.delete(this.element);

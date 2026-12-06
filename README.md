@@ -19,19 +19,19 @@ A TypeScript sourced event listener for efficient applications based on the [sub
 # Install
 
 ```bash
-pnpm add @thednp/event-listener
-```
-
-```bash
-yarn add @thednp/event-listener
-```
-
-```bash
 npm install @thednp/event-listener
 ```
 
 ```bash
-deno add npm:@thednp/event-listener@latest
+pnpm add @thednp/event-listener
+```
+
+```bash
+bun add @thednp/event-listener
+```
+
+```bash
+vp add @thednp/event-listener
 ```
 
 ## CDN
@@ -125,7 +125,7 @@ const myListenerOptions = documentClickListeners && documentClickListeners.get(h
 You can also make use of the types for more consistent code:
 
 ```ts
-import { on, FocusEventHandler } from "@thednp/event-listener";
+import { on, type FocusEventHandler } from "@thednp/event-listener";
 
 const handleMyFocus: FocusEventHandler<HTMLInputElement> = (e) => {
   console.log(e);

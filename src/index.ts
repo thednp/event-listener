@@ -7,7 +7,7 @@
  */
 import pkg from "../package.json" with { type: "JSON" };
 
-const { version } = pkg;
+const version = pkg.version;
 
 import {
   AnimationEvent,

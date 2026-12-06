@@ -1,6 +1,6 @@
 {
   "name": "@thednp/event-listener",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "🚅 Modern event listener for efficient web applications based on subscribe-publish pattern.",
   "keywords": [
     "addEventListener",
@@ -28,8 +28,8 @@
     "LICENSE",
     "README.md",
     "AGENTS.md",
-    "CHANGELOG.md",
     "CLAUDE.md",
+    "CHANGELOG.md",
     "llms.txt",
     "package.json"
   ],
@@ -48,7 +48,7 @@
   "scripts": {
     "dev": "vp dev --open ./docs/index-dev.html --port 8577",
     "pre-test": "vpr clean-coverage",
-    "prepublishOnly": "vp up --latest && vpr format && vpr lint && vpr build && vp check",
+    "prepublishOnly": "vp up --latest && vp check --fix && vpr build",
     "test": "vpr pre-test && vp test --browser.headless",
     "test-ui": "vpr pre-test && vp test --browser --ui",
     "clean-coverage": "rm -rf coverage .nyc_output",

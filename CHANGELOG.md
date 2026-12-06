@@ -5,6 +5,42 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.1] - 2026-12-06
+
+### Added
+
+- Expanded `AGENTS.md` into a full agent guide with a project overview,
+  documentation links, a source map, API usage examples, development
+  commands, code conventions, testing guidance, and contribution boundaries.
+- Added a Publish Check section to `AGENTS.md` covering dist output hygiene,
+  documentation and manifest consistency, test validation with full coverage,
+  and tooling and workflow requirements, including the Deno remnants check and
+  the npm, pnpm, bun, and vp installation guide order.
+
+### Changed
+
+- Excluded Istanbul coverage hints from the dist output through a
+  build-time-only transform; source-level directives remain available for
+  coverage instrumentation.
+- Ships the license banner only in the UMD bundle; the ESM output no longer
+  embeds one, since `/*!` legal comments survive downstream minification and
+  would otherwise leak into the builds of dependent libraries.
+- Updated the installation guide to list npm, pnpm, bun, and vp (Vite+) in
+  that order.
+- Improved the docs demo with a styled, dark-mode-aware interface, per-event
+  trigger counters, instance add and remove controls, and live `registry` and
+  `version` stats; fixed the `DOMContentLoaded` fallback passing a string as
+  the listener target.
+
+### Fixed
+
+- Fixed the ESM and UMD builds inlining the entire `package.json` (including
+  `scripts` and `devDependencies`) just to expose the `version` export:
+  `src/index.ts` now reads `pkg.version` directly instead of destructuring,
+  which lets the bundler tree-shake the manifest. The ESM build shrinks from
+  ~4.9Kb to ~2.6Kb and the UMD build from ~2.9Kb to ~1Kb, and neither ships
+  development metadata anymore.
+
 ## [2.1.0] - 2026-12-04
 
 ### Added

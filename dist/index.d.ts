@@ -1,8 +1,3 @@
-/*!
-* @thednp/event-listener ESM v2.1.0 (https://thednp.github.io/event-listener)
-* Copyright 2026 © thednp
-* Licensed under MIT (https://github.com/thednp/event-listener/blob/main/LICENSE)
-*/
 /**
  * Type definitions addapted from React 18.2
  * Project: https://react.dev/

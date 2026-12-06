@@ -44,7 +44,7 @@ jobs:
         run: vp check
 
       - name: Install Playwright browser
-        run: vp exec playwright install --with-deps chromium
+        run: vpx playwright install --with-deps chromium
 
       - name: Run tests with coverage
         run: vp test
