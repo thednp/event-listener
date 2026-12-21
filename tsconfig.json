@@ -1,5 +1,4 @@
 {
-  // https://janessagarrow.com/blog/typescript-and-esbuild/
   "compilerOptions": {
     "lib": ["DOM", "ESNext", "DOM.Iterable"],
     "module": "ESNext",
@@ -21,7 +20,12 @@
     "removeComments": false,
     "allowImportingTsExtensions": true,
     "allowSyntheticDefaultImports": true,
-    "noEmit": true
+    "noEmit": true,
+    "checkJs": true,
+    "skipLibCheck": true,
+    "paths": {
+      "~/*": ["./src/*"]
+    }
   },
   "include": ["src/*", "src/**/*", "test/**/*"],
   "exclude": ["node_modules", "experiments", "coverage", "dist"]

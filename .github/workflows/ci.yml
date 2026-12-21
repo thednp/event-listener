@@ -28,31 +28,23 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     name: Test on Node
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Vite+
         uses: voidzero-dev/setup-vp@v1.21.2
         with:
-          node-version: "24"
+          node-version: "26"
           cache: true
 
       - name: Check formatting, lint, and types
         run: vp check
 
-      - name: Install Playwright browser
-        run: vpx playwright install --with-deps chromium
+      - name: Build
+        run: vp pack
 
-      - name: Run tests with coverage
+      - name: Test
         run: vp test
-
-      - name: Build package
-        run: vpr build
-
-      - name: Upload coverage report to Coveralls
-        uses: coverallsapp/github-action@master
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}

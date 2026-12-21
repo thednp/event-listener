@@ -1,7 +1,7 @@
 import { expect, it, describe, vi, beforeEach, afterEach } from "vite-plus/test";
-import { getExampleDOM } from "./fixtures/getExampleDom";
-import * as Listener from "../src/index";
-import Sample from "./fixtures/sample";
+import { getExampleDOM } from "./fixtures/getExampleDom.ts";
+import * as Listener from "../src/index.ts";
+import Sample from "./fixtures/sample.ts";
 
 describe("Test Binding Class Objects to Listeners", () => {
   let container: HTMLElement;

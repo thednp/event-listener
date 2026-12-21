@@ -1,8 +1,8 @@
 import { expect, it, describe, vi, beforeEach, afterEach } from "vite-plus/test";
-import { getExampleDOM } from "./fixtures/getExampleDom";
+import { getExampleDOM } from "./fixtures/getExampleDom.ts";
 
-import * as Listener from "../src/index";
-import clickListener from "./fixtures/clickListener";
+import * as Listener from "../src/index.ts";
+import clickListener from "./fixtures/clickListener.ts";
 
 describe("Test Adding Listeners", () => {
   let container: HTMLElement;

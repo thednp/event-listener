@@ -1,4 +1,4 @@
-import * as Listener from "../../src/index";
+import * as Listener from "../../src/index.ts";
 
 export default class Sample {
   public element: HTMLElement;

@@ -191,4 +191,4 @@ declare const removeListener: <T extends PossibleEventTarget, L = EventListener>
 declare const on: typeof addListener;
 declare const off: typeof removeListener;
 export { type AnimationEvent, type AnimationEventHandler, type ChangeEvent, type ChangeEventHandler, type ClipboardEvent, type ClipboardEventHandler, type CompositionEvent, type CompositionEventHandler, type DragEvent, type DragEventHandler, type EventRegistryEntry, type EventsRegistry, type FocusEvent, type FocusEventHandler, type FormEvent, type FormEventHandler, type KeyboardEvent, type KeyboardEventHandler, type MouseEvent, type MouseEventHandler, type NativeEvent, type NativeEventHandler, type PointerEvent, type PointerEventHandler, type PossibleEventTarget, type TouchEvent, type TouchEventHandler, type TransitionEvent, type TransitionEventHandler, type UIEvent, type UIEventHandler, type WheelEvent, type WheelEventHandler, addListener, globalListener, off, on, registry, removeListener, version };
-//# sourceMappingURL=index.d.ts.map
+//# sourceMappingURL=index.d.mts.map

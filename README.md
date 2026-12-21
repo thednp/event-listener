@@ -137,13 +137,16 @@ on(myInput, "focus", handleMyFocus);
 
 For more advanced use, check out the [demo](https://thednp.github.io/event-listener), showcasing the **EventListener** usage with a demo component.
 
-## Run the tests suite
+## Tests & development
 
-- [Download](https://github.com/thednp/event-listener/archive/refs/heads/master.zip) the package from Github;
-- unpack/unzip and open the folder with your editor;
-- open your terminal and navigate to the root of the unpacked folder;
-- run `npm install` or `npm update`, takes a few minutes to download the Electron browser;
-- run `npm run test-ui` to open the browser mode testing OR `npm run test` to run the tests in headless mode.
+This project uses [Vite+](https://viteplus.dev/guide/) (`vp`) for checks, tests, and builds:
+
+```sh
+vp install
+vp check
+vp test
+vp pack
+```
 
 ## License
 
